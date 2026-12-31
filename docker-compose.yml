@@ -11,15 +11,17 @@ services:
       SURREALDB_DATABASE: "test"
       SURREALDB_NAMESPACE: "test"
       OPENAI_API_KEY: "sk-add-your-key"
-      DATA_DIR: "./data"
+      DATA_DIR: "/data"
       HTTP_PORT: 3000
       RUST_LOG: "info"
       RERANKING_ENABLED: false ## Change to true to enable reranking
+    volumes:
+      - minne_data:/data
     depends_on:
       - surrealdb 
+    restart: unless-stopped
     networks:
       - minne-net 
-    command: ["sh", "-c", "echo 'Waiting for SurrealDB to start...' && sleep 10 && echo 'Starting application...' && /usr/local/bin/main"]
 
   surrealdb:
     image: surrealdb/surrealdb:v2.6.5 
@@ -38,6 +40,7 @@ services:
       - minne-net
 
 volumes:
+  minne_data:
   surrealdb_data:
 
 networks:

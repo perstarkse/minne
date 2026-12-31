@@ -12,7 +12,7 @@ cd minne
 docker compose up -d
 ```
 
-The included `docker-compose.yml` handles SurrealDB automatically.
+The included `docker-compose.yml` handles SurrealDB automatically and persists Minne application data (local uploads and model caches) in the `minne_data` Docker volume.
 
 **Required:** Set your `OPENAI_API_KEY` in `docker-compose.yml` before starting.
 

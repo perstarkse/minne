@@ -187,7 +187,26 @@ let
       pkgs.fontconfig.lib
       pkgs.freetype
       pkgs.stdenv.cc.cc.lib
+      # OCI runtimes resolve named users inside the image; match the numeric
+      # uid/gid below so both Docker and Proxmox-style importers accept it.
+      (pkgs.dockerTools.fakeNss.override {
+        extraPasswdLines = [
+          "appuser:x:1000:1000:Minne:/data:/bin/sh"
+        ];
+        extraGroupLines = [
+          "appuser:x:1000:"
+        ];
+      })
     ];
+
+    # /data is mounted as a volume by docker-compose, so seed its ownership
+    # here for named-volume copy-up; /tmp is needed by tempfile and PDF tools.
+    fakeRootCommands = ''
+      mkdir -p data tmp
+      chown 1000:1000 data
+      chmod 0755 data
+      chmod 1777 tmp
+    '';
 
     maxLayers = 25;
 
@@ -196,11 +215,13 @@ let
       Env = [
         "SSL_CERT_FILE=${pkgs.cacert}/etc/ssl/certs/ca-certificates.crt"
         "ORT_DYLIB_PATH=${pkgs.onnxruntime}/lib/libonnxruntime.${libExt}"
+        "DATA_DIR=/data"
       ];
       ExposedPorts = {
         "3000/tcp" = { };
       };
-      User = "appuser";
+      User = "1000:1000";
+      WorkingDir = "/data";
     };
   };
 in
