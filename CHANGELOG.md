@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Infra: pinned Determinate Nix to v3.24.5 so cache-nix-action store database merges stay compatible with its merge template.
+- Infra: use prebuilt xwin 0.10.0 to read the current Visual Studio manifest and refreshed the pinned xwin Cargo cache hash.
 
 ## 1.0.8 (2027-01-01)
 

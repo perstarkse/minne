@@ -25,7 +25,9 @@ let
     curlOptsList = [ "--insecure" ];
   };
 
-  windowsCross = pkgs.callPackage ../packages/windows-cross.nix { };
+  windowsCross = pkgs.callPackage ../packages/windows-cross.nix {
+    xwin = pkgs.callPackage ../packages/xwin.nix { };
+  };
 
   inherit (windowsCross) clangClWrapper xwinCargoCache;
 

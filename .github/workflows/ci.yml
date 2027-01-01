@@ -19,7 +19,9 @@ jobs:
         with:
           submodules: recursive
 
-      - uses: DeterminateSystems/determinate-nix-action@v3
+      # Pinned: cache-nix-action's store DB merge is incompatible with
+      # Determinate Nix >= 3.25 (nix-community/cache-nix-action#372).
+      - uses: DeterminateSystems/determinate-nix-action@v3.24.5
 
       - name: Free disk space
         run: |

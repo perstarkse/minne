@@ -122,7 +122,7 @@ in
     allowSubstitutes = false;
     outputHashMode = "recursive";
     outputHashAlgo = "sha256";
-    outputHash = "sha256-eYRtNXLttjlC1l+9mMoeXjmGwSC86hhY3on1IN4dym8=";
+    outputHash = "sha256-txoSrh/27v4OMg/0gLKezVutWy/mXf2+X9fH/xFZZdA=";
 
     buildCommand = ''
       set -eo pipefail

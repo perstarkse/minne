@@ -28,7 +28,9 @@ jobs:
           df -h /
 
       - name: Install Nix
-        uses: DeterminateSystems/determinate-nix-action@v3
+        # Pinned: cache-nix-action's store DB merge is incompatible with
+        # Determinate Nix >= 3.25 (nix-community/cache-nix-action#372).
+        uses: DeterminateSystems/determinate-nix-action@v3.24.5
 
       - uses: nix-community/cache-nix-action@v7
         with:
@@ -60,7 +62,9 @@ jobs:
           df -h /
 
       - name: Install Nix
-        uses: DeterminateSystems/determinate-nix-action@v3
+        # Pinned: cache-nix-action's store DB merge is incompatible with
+        # Determinate Nix >= 3.25 (nix-community/cache-nix-action#372).
+        uses: DeterminateSystems/determinate-nix-action@v3.24.5
 
       - uses: nix-community/cache-nix-action@v7
         id: xwin-cache
@@ -107,7 +111,9 @@ jobs:
           df -h /
 
       - name: Install Nix
-        uses: DeterminateSystems/determinate-nix-action@v3
+        # Pinned: cache-nix-action's store DB merge is incompatible with
+        # Determinate Nix >= 3.25 (nix-community/cache-nix-action#372).
+        uses: DeterminateSystems/determinate-nix-action@v3.24.5
 
       - uses: nix-community/cache-nix-action@v7
         if: matrix.cache_restore_prefix != ''
@@ -181,7 +187,9 @@ jobs:
           df -h /
 
       - name: Install Nix
-        uses: DeterminateSystems/determinate-nix-action@v3
+        # Pinned: cache-nix-action's store DB merge is incompatible with
+        # Determinate Nix >= 3.25 (nix-community/cache-nix-action#372).
+        uses: DeterminateSystems/determinate-nix-action@v3.24.5
 
       - uses: nix-community/cache-nix-action@v7
         with:
