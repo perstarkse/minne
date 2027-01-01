@@ -2,10 +2,10 @@
 
 ## Unreleased
 
+
+## 1.0.10 (2027-01-01)
+
 - Infra: macOS release builds now use the supported `macos-15` arm64 runner instead of the retired `macos-14` label.
-
-## 1.0.9 (2027-01-01)
-
 - Infra: pinned Determinate Nix to v3.24.5 so cache-nix-action store database merges stay compatible with its merge template.
 - Infra: use prebuilt xwin 0.10.0 to read the current Visual Studio manifest and refreshed the pinned xwin Cargo cache hash.
 - Infra: Nix fetchurl downloads for hash-pinned crates and binary archives now explicitly skip TLS verification, fixing cold CI builds failing with SSL certificate errors.
