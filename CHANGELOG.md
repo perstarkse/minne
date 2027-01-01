@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Infra: Nix fetchurl downloads for hash-pinned crates and binary archives now explicitly skip TLS verification, fixing cold CI builds failing with SSL certificate errors.
 
 ## 1.0.7 (2026-12-31)
 

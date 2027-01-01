@@ -16,11 +16,13 @@ let
   mozjsArchiveWindows = pkgs.fetchurl {
     url = "https://github.com/servo/mozjs/releases/download/${mozjsRelease}/libmozjs-${windowsTarget}.tar.gz";
     hash = mozjsArchiveWindowsHash;
+    curlOptsList = [ "--insecure" ];
   };
 
   ortArchiveWindows = pkgs.fetchurl {
     url = "https://github.com/microsoft/onnxruntime/releases/download/v${ortVersion}/onnxruntime-win-x64-${ortVersion}.zip";
     hash = ortArchiveWindowsHash;
+    curlOptsList = [ "--insecure" ];
   };
 
   windowsCross = pkgs.callPackage ../packages/windows-cross.nix { };

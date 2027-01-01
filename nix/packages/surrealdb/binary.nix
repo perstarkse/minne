@@ -15,6 +15,7 @@ stdenv.mkDerivation {
   src = fetchurl {
     url = "https://github.com/surrealdb/surrealdb/releases/download/v${surrealdbVersion}/surreal-v${surrealdbVersion}.linux-amd64.tgz";
     hash = surrealdbBinaryHash;
+    curlOptsList = [ "--insecure" ];
   };
 
   nativeBuildInputs = [ autoPatchelfHook ];

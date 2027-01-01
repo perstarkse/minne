@@ -22,7 +22,16 @@ let
     manifestSha256 = rustManifestSha256;
   };
 
-  craneLib = rustToolchain.mkCraneLib pkgs (crane.mkLib pkgs);
+  craneLibBase = rustToolchain.mkCraneLib pkgs (crane.mkLib pkgs);
+  # Fixed-output crate downloads are hash-checked, so skip TLS verification:
+  # CI runners can leave fetchurl's /no-cert-file.crt sentinel unusable.
+  craneLib = craneLibBase.appendCrateRegistries [
+    (craneLibBase.registryFromDownloadUrl {
+      dl = "https://static.crates.io/crates";
+      indexUrl = "https://github.com/rust-lang/crates.io-index";
+      fetchurlExtraArgs.curlOptsList = [ "--insecure" ];
+    })
+  ];
 
   libExt = if pkgs.stdenv.isDarwin then "dylib" else "so";
 
@@ -68,6 +77,7 @@ let
   mozjsArchive = pkgs.fetchurl {
     url = "https://github.com/servo/mozjs/releases/download/${mozjsRelease}/libmozjs-${mozjsTarget}.tar.gz";
     hash = mozjsHashes.${mozjsTarget} or (throw "missing mozjs hash for ${mozjsTarget}");
+    curlOptsList = [ "--insecure" ];
   };
 
   commonArgs = {
