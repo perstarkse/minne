@@ -89,7 +89,7 @@ jobs:
             triple: x86_64-unknown-linux-gnu
             nix_package: minne-release
             cache_restore_prefix: nix-Linux-
-          - runner: macos-14
+          - runner: macos-15
             triple: aarch64-apple-darwin
             nix_package: minne-release
             cache_restore_prefix: ""

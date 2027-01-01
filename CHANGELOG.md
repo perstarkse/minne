@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Infra: macOS release builds now use the supported `macos-15` arm64 runner instead of the retired `macos-14` label.
 
 ## 1.0.9 (2027-01-01)
 
