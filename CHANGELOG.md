@@ -2,10 +2,10 @@
 
 ## Unreleased
 
+
+## 1.0.8 (2027-01-01)
+
 - Infra: Nix fetchurl downloads for hash-pinned crates and binary archives now explicitly skip TLS verification, fixing cold CI builds failing with SSL certificate errors.
-
-## 1.0.7 (2026-12-31)
-
 - Fix: Docker image now uses numeric uid/gid `1000:1000` with matching `appuser` passwd/group entries, a writable `/data` working directory, and a persistent `minne_data` volume in docker-compose; fixes startup failures in Docker and OCI importers that cannot resolve or accept named users. docker-compose now uses the image entrypoint and restarts until SurrealDB is reachable instead of invoking a stale `/usr/local/bin/main` path.
 - Docs: installation guide notes that application data persists in the `minne_data` Docker volume.
 
