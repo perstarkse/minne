@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Fix: point the Docker image and build environment `SSL_CERT_FILE` at `cacert`'s `ca-bundle.crt`, which exists in the current Nixpkgs cacert package.
 
 ## 1.0.10 (2027-01-01)
 

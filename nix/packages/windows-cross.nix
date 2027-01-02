@@ -128,9 +128,9 @@ in
       set -eo pipefail
       export XWIN_ACCEPT_LICENSE=true
       export XWIN_HTTP_RETRY=5
-      export SSL_CERT_FILE="${cacert}/etc/ssl/certs/ca-certificates.crt"
+      export SSL_CERT_FILE="${cacert}/etc/ssl/certs/ca-bundle.crt"
       export SSL_CERT_DIR="${cacert}/etc/ssl/certs"
-      export NIX_SSL_CERT_FILE="${cacert}/etc/ssl/certs/ca-certificates.crt"
+      export NIX_SSL_CERT_FILE="${cacert}/etc/ssl/certs/ca-bundle.crt"
 
       dl="$TMPDIR/xwin-dl"
       splat="$TMPDIR/splat"

@@ -63,7 +63,7 @@ in
             cargoArtifacts = minne-pkg;
             pname = "minne";
             buildInputs = commonArgs.buildInputs ++ [ pkgs.cacert ];
-            SSL_CERT_FILE = "${pkgs.cacert}/etc/ssl/certs/ca-certificates.crt";
+            SSL_CERT_FILE = "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt";
             cargoTestExtraArgs = "--workspace";
           }
         );

@@ -223,7 +223,7 @@ let
     config = {
       Cmd = [ "${minne-pkg}/bin/main" ];
       Env = [
-        "SSL_CERT_FILE=${pkgs.cacert}/etc/ssl/certs/ca-certificates.crt"
+        "SSL_CERT_FILE=${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt"
         "ORT_DYLIB_PATH=${pkgs.onnxruntime}/lib/libonnxruntime.${libExt}"
         "DATA_DIR=/data"
       ];
